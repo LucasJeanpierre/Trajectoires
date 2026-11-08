@@ -1,5 +1,6 @@
-from django.shortcuts import get_object_or_404, render
+from django.shortcuts import get_object_or_404, redirect, render
 
+from alumni.forms import EnrollmentForm
 from alumni.models import Alumnus
 
 # Create your views here.
@@ -22,3 +23,18 @@ def alumnus_detail(request, pk):
         pk=pk,
     )
     return render(request, "alumni/alumnus_detail.html", {"alumnus": alumnus})
+
+
+def enroll(request):
+    if request.method == "POST":
+        form = EnrollmentForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect("alumni:enroll_done")
+    else:
+        form = EnrollmentForm()
+    return render(request, "alumni/enroll.html", {"form": form})
+
+
+def enroll_done(request):
+    return render(request, "alumni/enroll_done.html")

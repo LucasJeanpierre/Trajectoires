@@ -1,0 +1,11 @@
+{% extends "alumni/base.html" %}
+
+{% block title %}Thank you - Trajectoires{% endblock %}
+
+{% block content %}
+<main class="max-w-xl mx-auto px-6 py-16">
+    <h1 class="font-serif text-3xl text-slate-900">Thank you!</h1>
+    <p class="text-slate-600 mt-4">Your request has been received. It will appear in the directory once reviewed.</p>
+    <a href="{% url 'alumni:home' %}" class="inline-block mt-8 text-sm text-slate-500 hover:text-slate-900">Back to home</a>
+</main>
+{% endblock %}

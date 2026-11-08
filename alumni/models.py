@@ -1,4 +1,13 @@
+from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
+from django.utils import timezone
+
+MIN_GRADUATION_YEAR = 1808
+
+
+def current_year():
+    return timezone.now().year
+
 
 # Create your models here.
 
@@ -32,7 +41,13 @@ class Alumnus(models.Model):
 
     first_name = models.CharField(max_length=100)
     last_name = models.CharField(max_length=100)
-    graduation_year = models.PositiveIntegerField(verbose_name="graduation year")
+    graduation_year = models.PositiveIntegerField(
+        verbose_name="graduation year",
+        validators=[
+            MinValueValidator(MIN_GRADUATION_YEAR),
+            MaxValueValidator(current_year),
+        ],
+    )
     bac_series = models.ForeignKey(
         BacSeries,
         on_delete=models.PROTECT,
