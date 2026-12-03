@@ -1,0 +1,18 @@
+<div class="study-stage border border-slate-200 rounded p-4 space-y-4">
+
+    {% for field in stage_form.visible_fields %}
+        {% if field.name != "DELETE" %}
+            <div>
+                {{ field.label_tag }}
+                {{ field }}
+            </div>
+        {% endif %}
+    {% endfor %}
+
+    <button
+        type="button"
+        class="text-sm text-red-600 hover:text-red-800"
+        onclick="this.closest('.study-stage').remove()">
+        Remove this stage
+    </button>
+</div>

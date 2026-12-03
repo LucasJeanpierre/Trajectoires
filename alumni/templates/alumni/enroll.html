@@ -18,7 +18,58 @@
             {% for error in field.errors %}<p class="text-sm text-red-600 mt-1">{{ error }}</p>{% endfor %}
         </div>
         {% endfor %}
-        <button type="submit" class="bg-slate-900 text-white px-5 py-2 rounded hover:bg-slate-700">Submit</button>
+
+        <section class="border-t border-slate-200 pt-6">
+            <h2 class="font-serif text-xl text-slate-900">Study history</h2>
+            <p class="text-sm text-slate-500 mt-1 mb-4">
+                Add your studies if you wish. This section is optional.
+            </p>
+
+            {{ formset.management_form }}
+
+            <div id="study-stages" class="space-y-4">
+                {% for stage_form in formset %}
+                    {% include "alumni/components/study_stage.html" with stage_form=stage_form %}
+                {% endfor %}
+            </div>
+
+            <button
+                type="button"
+                hx-get="{% url 'alumni:add_study_stage' %}"
+                hx-target="#study-stages"
+                hx-swap="beforeend">
+                + Add a study stage
+            </button>
+        </section>
+
+        <button type="submit"
+            class="bg-slate-900 text-white px-5 py-2 rounded hover:bg-slate-700">
+            Submit
+        </button>
     </form>
 </main>
+
+<script>
+    document.querySelector("form").addEventListener("submit", function () {
+        const stages = document.querySelectorAll("#study-stages .study-stage");
+
+        stages.forEach((stage, index) => {
+            stage.querySelectorAll("input, select, textarea, label").forEach(element => {
+                if (element.name) {
+                    element.name = element.name.replaceAll("__prefix__", index);
+                }
+
+                if (element.id) {
+                    element.id = element.id.replaceAll("__prefix__", index);
+                }
+
+                if (element.htmlFor) {
+                    element.htmlFor = element.htmlFor.replaceAll("__prefix__", index);
+                }
+            });
+        });
+
+        document.getElementById("id_study_stages-TOTAL_FORMS").value = stages.length;
+    });
+</script>
 {% endblock %}

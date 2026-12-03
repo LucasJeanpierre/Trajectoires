@@ -1,6 +1,9 @@
+from django.db import transaction
 from django.shortcuts import get_object_or_404, redirect, render
+from django.http import HttpResponse
+from django.template.loader import render_to_string
 
-from alumni.forms import EnrollmentForm
+from alumni.forms import EnrollmentForm, StudyStageFormSet
 from alumni.models import Alumnus
 
 # Create your views here.
@@ -28,13 +31,46 @@ def alumnus_detail(request, pk):
 def enroll(request):
     if request.method == "POST":
         form = EnrollmentForm(request.POST)
-        if form.is_valid():
-            form.save()
+        formset = StudyStageFormSet(
+            request.POST,
+            instance=form.instance,
+            prefix="study_stages",
+        )
+        if form.is_valid() and formset.is_valid():
+            with transaction.atomic():
+                alumnus = form.save()
+                formset.instance = alumnus
+                formset.save()
+
             return redirect("alumni:enroll_done")
     else:
         form = EnrollmentForm()
-    return render(request, "alumni/enroll.html", {"form": form})
+        formset = StudyStageFormSet(
+            instance=form.instance,
+            prefix="study_stages",
+        )
+    return render(
+            request,
+            "alumni/enroll.html",
+            {
+                "form": form,
+                "formset": formset,
+            },
+        )
 
+def add_study_stage(request):
+    formset = StudyStageFormSet(
+        instance=Alumnus(),
+        prefix="study_stages",
+    )
+
+    html = render_to_string(
+        "alumni/components/study_stage.html",
+        {"stage_form": formset.empty_form},
+        request=request,
+    )
+
+    return HttpResponse(html)
 
 def enroll_done(request):
     return render(request, "alumni/enroll_done.html")
