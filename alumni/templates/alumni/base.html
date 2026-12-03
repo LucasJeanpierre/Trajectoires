@@ -1,3 +1,4 @@
+{% load static %}
 {% load tailwind_cli %}
 <!DOCTYPE html>
 <html lang="fr">
@@ -6,6 +7,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Trajectoires{% endblock %}</title>
+    <script src="{% static 'js/htmx.min.js' %}"></script>
     {% tailwind_css %}
 </head>
 
