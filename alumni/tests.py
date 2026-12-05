@@ -13,6 +13,7 @@ from .models import MIN_GRADUATION_YEAR, Alumnus, BacSeries, StudyStage
 class AlumniPagesTests(TestCase):
     def setUp(self):
         self.alumnus = Alumnus.objects.create(
+            email="john.doe@example.com",
             first_name="John",
             last_name="Doe",
             graduation_year=2020,
@@ -38,6 +39,7 @@ class AlumniPagesTests(TestCase):
         response = self.client.get(reverse("alumni:list"))
 
         self.assertEqual(response.status_code, 200)
+        self.assertNotContains(response, self.alumnus.email)
         self.assertContains(response, self.alumnus.first_name)
         self.assertContains(response, self.alumnus.last_name)
         self.assertContains(response, str(self.alumnus.graduation_year))
@@ -52,6 +54,7 @@ class AlumniPagesTests(TestCase):
         )
 
         self.assertEqual(response.status_code, 200)
+        self.assertNotContains(response, self.alumnus.email)
         self.assertContains(response, self.alumnus.first_name)
         self.assertContains(response, self.alumnus.last_name)
         for stage in self.stages:
@@ -64,6 +67,7 @@ class AlumniPagesTests(TestCase):
 
 def valid_data(**overrides):
     data = {
+        "email": "alice.bob@example.com",
         "first_name": "Alice",
         "last_name": "Bob",
         "graduation_year": 2018,
