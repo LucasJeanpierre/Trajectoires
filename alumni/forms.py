@@ -16,6 +16,7 @@ class EnrollmentForm(forms.ModelForm):
             "current_focus",
         ]
 
+
 StudyStageFormSet = inlineformset_factory(
     Alumnus,
     StudyStage,

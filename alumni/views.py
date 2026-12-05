@@ -1,6 +1,6 @@
 from django.db import transaction
-from django.shortcuts import get_object_or_404, redirect, render
 from django.http import HttpResponse
+from django.shortcuts import get_object_or_404, redirect, render
 from django.template.loader import render_to_string
 
 from alumni.forms import EnrollmentForm, StudyStageFormSet
@@ -50,13 +50,14 @@ def enroll(request):
             prefix="study_stages",
         )
     return render(
-            request,
-            "alumni/enroll.html",
-            {
-                "form": form,
-                "formset": formset,
-            },
-        )
+        request,
+        "alumni/enroll.html",
+        {
+            "form": form,
+            "formset": formset,
+        },
+    )
+
 
 def add_study_stage(request):
     formset = StudyStageFormSet(
@@ -71,6 +72,7 @@ def add_study_stage(request):
     )
 
     return HttpResponse(html)
+
 
 def enroll_done(request):
     return render(request, "alumni/enroll_done.html")
