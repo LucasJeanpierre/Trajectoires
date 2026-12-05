@@ -1,3 +1,4 @@
+from django.core.mail import send_mail
 from django.db import transaction
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
@@ -41,6 +42,18 @@ def enroll(request):
                 alumnus = form.save()
                 formset.instance = alumnus
                 formset.save()
+
+                transaction.on_commit(
+                    lambda: send_mail(
+                        subject="Thank you for joining Trajectoires",
+                        message=(
+                            f"Hello {alumnus.first_name},\n\n"
+                            "Thank you for joining the Trajectoires alumni directory. "
+                        ),
+                        from_email=None,
+                        recipient_list=[alumnus.email],
+                    )
+                )
 
             return redirect("alumni:enroll_done")
     else:
