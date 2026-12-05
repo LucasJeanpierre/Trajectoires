@@ -8,6 +8,7 @@ class EnrollmentForm(forms.ModelForm):
     class Meta:
         model = Alumnus
         fields = [
+            "email",
             "first_name",
             "last_name",
             "graduation_year",
